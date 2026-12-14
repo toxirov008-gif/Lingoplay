@@ -1,47 +1,171 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>LingoPlay</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>LingoPlay</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1b2940;--text:#f4f7fb;--muted:#9aa9bd;--accent:#8b7cff;--green:#31c48d;--red:#ff657a;--line:#2a3a52}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1c2850 0,#0b1220 48%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);min-height:100vh;padding:24px 16px calc(30px + env(safe-area-inset-bottom))}
-main{max-width:520px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin:10px 2px 26px}.brand{font-size:26px;font-weight:850;letter-spacing:-1px}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);background:#202b40;padding:7px 10px;border-radius:20px}
-.panel{background:rgba(19,30,48,.94);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:15px;box-shadow:0 12px 35px #0003}.intro{font-size:14px;color:var(--muted);line-height:1.5;margin:5px 0 18px}.fieldlabel{display:block;font-size:12px;color:var(--muted);margin:14px 0 7px}input,select,textarea{width:100%;border:1px solid var(--line);background:#0d1727;color:var(--text);border-radius:13px;padding:14px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:13px;padding:14px 16px;font:700 15px inherit;cursor:pointer;color:white;background:var(--accent);width:100%;margin-top:12px}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.btn.small{width:auto;padding:9px 12px;margin:0;font-size:13px}.btn:disabled{opacity:.45}.wordlist{max-height:180px;overflow:auto;margin-top:12px}.word{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.word:last-child{border:0}.muted{color:var(--muted)}.hidden{display:none!important}.question{font-size:30px;font-weight:800;text-align:center;margin:26px 0 8px;overflow-wrap:anywhere}.direction{text-align:center;color:var(--muted);font-size:13px}.feedback{text-align:center;font-weight:700;min-height:24px;margin-top:12px}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.skiprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}.stat{font-size:12px;color:var(--muted)}.sectiontitle{font-size:18px;font-weight:750;margin:0 0 8px}.empty{text-align:center;color:var(--muted);padding:12px;font-size:14px}.linkbtn{background:none;border:0;color:#b9b1ff;padding:10px 0;font:600 13px inherit;cursor:pointer}.foot{text-align:center;color:#71819a;font-size:11px;margin-top:18px}
-</style></head>
-<body><main>
-<header class="top"><div class="brand">Lingo<span>Play</span></div><div class="tag">Har qanday til 🌍</div></header>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#1b2940;--text:#f4f7fb;--muted:#9aa9bd;--accent:#8b7cff;--green:#31c48d;--red:#ff657a;--line:#304158}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px;background:radial-gradient(ellipse at top,#1c2850 0%,var(--bg) 65%);color:var(--text);font-family:Arial,sans-serif}
+main{max-width:520px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{font-size:27px;font-weight:800}.brand span{color:var(--accent)}
+.tag{color:var(--muted);font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:20px}
+.panel{background:rgba(19,30,48,.94);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0003}
+h2{font-size:21px;margin:0 0 9px}.intro{color:var(--muted);font-size:14px;line-height:1.6}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 7px}
+input,textarea{width:100%;border:1px solid var(--line);background:#0c1728;color:var(--text);border-radius:12px;padding:13px;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+.btn{width:100%;background:var(--accent);color:white;margin-top:15px}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.hidden{display:none!important}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:17px 0}
+.stat{background:#0c1728;border:1px solid var(--line);border-radius:13px;padding:12px 5px;text-align:center;cursor:pointer}
+.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+.good{color:var(--green)}.bad{color:var(--red)}
+.question{font-size:29px;font-weight:800;text-align:center;padding:28px 5px;overflow-wrap:anywhere}
+.progress{height:6px;background:#26364d;border-radius:10px;overflow:hidden}
+.progress div{height:100%;width:0%;background:var(--accent);transition:width .2s}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feedback{text-align:center;min-height:24px;font-size:14px;margin:12px 0}
+.word{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.word span:last-child{color:var(--muted);text-align:right}
+.empty{color:var(--muted);text-align:center;padding:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Lingo<span>Play</span></div><div class="tag">WORD LEARNING</div></header>
+
 <section id="setup" class="panel">
-<h2 class="sectiontitle">So‘zlaringni qo‘sh</h2><p class="intro">Ikki tilni tanla va so‘zlarni “so‘z — tarjima” shaklida kirit. Masalan: Apple - Olma.</p>
-<div class="pair"><div><label class="fieldlabel" for="langA">Birinchi til</label><input id="langA" placeholder="English" value="English"></div><div><label class="fieldlabel" for="langB">Ikkinchi til</label><input id="langB" placeholder="O‘zbek" value="O‘zbek"></div></div>
-<label class="fieldlabel" for="entry">So‘zlar (har qatorda bittadan)</label><textarea id="entry" rows="5" placeholder="Apple - Olma&#10;Book - Kitob&#10;Water - Suv"></textarea>
+<h2>So‘zlaringni qo‘sh</h2>
+<p class="intro">Ikki tilni tanla va so‘zlarni tarjimasi bilan kiriting. Har bir qatorda bitta juftlik bo‘lsin.</p>
+<div class="pair">
+<div><label for="langA">Birinchi til</label><input id="langA" value="English"></div>
+<div><label for="langB">Ikkinchi til</label><input id="langB" value="O‘zbek"></div>
+</div>
+<label for="entry">So‘zlar (har qatorda bittadan)</label>
+<textarea id="entry" placeholder="Apple - Olma&#10;Book - Kitob&#10;Water - Suv"></textarea>
 <button class="btn" id="save">Saqlash va boshlash</button>
-<div class="wordlist" id="wordlist"></div><div class="stat" id="count">Hozircha so‘z kiritilmagan</div>
+<button class="btn secondary" id="reviewStart">O‘tkazilgan so‘zlarni takrorlash</button>
+<div class="intro" id="savedInfo"></div>
 </section>
+
 <section id="play" class="panel hidden">
-<div class="skiprow"><span class="stat" id="progress">1-savol</span><button class="btn small secondary" id="back">So‘zlar</button></div>
-<div class="direction" id="direction">Tarjimasini yoz</div><div class="question" id="prompt">Apple</div>
-<input id="answer" autocomplete="off" autocapitalize="off" placeholder="Javobni yoz...">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" id="progress">1-savol</span><span class="tag" id="direction">English → O‘zbek</span></div>
+<div class="progress" style="margin-top:16px"><div id="bar"></div></div>
+<div class="question" id="prompt">Apple</div>
+<input id="answer" autocomplete="off" placeholder="Tarjimasini yoz...">
 <div class="feedback" id="feedback"></div>
 <button class="btn" id="check">Tekshirish</button>
-<div class="skiprow"><button class="btn secondary" id="skip">O‘tkazib yuborish</button><span class="stat" id="remaining"></span></div>
+<div class="actions" style="margin-top:10px"><button class="secondary" id="skip">O‘tkazib yuborish</button><button class="secondary" id="back">Chiqish</button></div>
 </section>
-<section id="skipped" class="panel hidden"><h3 class="sectiontitle">O‘tkazib yuborilgan so‘zlar</h3><div id="skippedlist" class="empty">Hozircha yo‘q</div><button class="btn secondary" id="review">Qayta mashq qilish</button></section>
-<div class="foot">LingoPlay · Shaxsiy so‘zlar qurilmangizda saqlanadi</div>
+
+<section id="result" class="panel hidden">
+<h2>O‘yin natijasi</h2><p class="intro" id="summary"></p>
+<div class="statrow">
+<div class="stat" data-list="correct"><strong class="good" id="correctCount">0</strong><span>To‘g‘ri</span></div>
+<div class="stat" data-list="wrong"><strong class="bad" id="wrongCount">0</strong><span>Xato</span></div>
+<div class="stat" data-list="skipped"><strong id="skipCount">0</strong><span>O‘tkazildi</span></div>
+</div>
+<h2 id="detailTitle">Natijalar</h2><div id="details"></div>
+<button class="btn" id="again">Yangi o‘yin</button>
+<button class="btn secondary" id="backSetup">So‘z qo‘shish</button>
+</section>
+<footer>LingoPlay · Learn a little every day</footer>
 </main>
+
 <script>
-const $=id=>document.getElementById(id);let words=[],queue=[],current=null,skipped=[],answered=0;
-const norm=s=>s.trim().toLocaleLowerCase().replace(/[.!?،؛,:;]+$/g,'');
-function renderWords(){ $('wordlist').innerHTML=words.map(w=>`<div class="word"><span>${escapeHtml(w.a)}</span><span class="muted">${escapeHtml(w.b)}</span></div>`).join('');$('count').textContent=words.length?`${words.length} ta so‘z saqlandi`:'Hozircha so‘z kiritilmagan';}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function parseWords(text){let out=[];for(const line of text.split(/\n/)){let p=line.split(/\s[-–—]\s/);if(p.length>=2){let a=p.shift().trim(),b=p.join(' - ').trim();if(a&&b&&!out.some(x=>norm(x.a)===norm(a)&&norm(x.b)===norm(b)))out.push({a,b});}}return out;}
-function save(){let a=$('langA').value.trim()||'Til 1',b=$('langB').value.trim()||'Til 2';let fresh=parseWords($('entry').value);words=[...words,...fresh].filter((w,i,arr)=>arr.findIndex(x=>norm(x.a)===norm(w.a)&&norm(x.b)===norm(w.b))===i);localStorage.setItem('lp_words',JSON.stringify(words));localStorage.setItem('lp_langs',JSON.stringify([a,b]));renderWords();if(words.length)start();}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function start(fromSkipped=false){if(!words.length)return;queue=shuffle(fromSkipped?skipped:words);if(!queue.length)queue=shuffle(words);skipped=[];answered=0;$('setup').classList.add('hidden');$('play').classList.remove('hidden');$('skipped').classList.remove('hidden');next();renderSkipped();}
-function next(){if(!queue.length){$('prompt').textContent='Barakalla!';$('direction').textContent='Bu raund tugadi';$('answer').classList.add('hidden');$('check').classList.add('hidden');$('skip').classList.add('hidden');$('feedback').textContent='Yana mashq qilish uchun “So‘zlar” tugmasini bosing.';$('progress').textContent='Tugadi';return;}current=queue.shift();current.reverse=Math.random()<.5;$('prompt').textContent=current.reverse?current.b:current.a;let [a,b]=JSON.parse(localStorage.getItem('lp_langs')||'["Til 1","Til 2"]');$('direction').textContent=current.reverse?`${b} → ${a}`:`${a} → ${b}`;$('answer').value='';$('answer').classList.remove('hidden');$('check').classList.remove('hidden');$('skip').classList.remove('hidden');$('feedback').textContent='';$('feedback').className='feedback';$('progress').textContent=`${answered+1}-savol`;$('remaining').textContent=`${queue.length} ta qoldi`;$('answer').focus();}
-function check(){if(!current)return;let expected=current.reverse?current.a:current.b,got=$('answer').value;if(!got.trim())return;let ok=norm(got)===norm(expected);$('feedback').textContent=ok?'To‘g‘ri! ✓':`Xato. To‘g‘ri javob: ${expected}`;$('feedback').className='feedback '+(ok?'good':'bad');answered++;if(!ok)skipped.push(current);setTimeout(next,ok?650:1500);renderSkipped();}
-function skip(){if(current)skipped.push(current);answered++;renderSkipped();next();}
-function renderSkipped(){$('skippedlist').innerHTML=skipped.length?skipped.map(w=>`<div class="word"><span>${escapeHtml(w.a)}</span><span class="muted">${escapeHtml(w.b)}</span></div>`).join(''):'<div class="empty">Hozircha yo‘q</div>';}
-$('save').onclick=save;$('check').onclick=check;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check();});$('skip').onclick=skip;$('back').onclick=()=>{$('play').classList.add('hidden');$('setup').classList.remove('hidden');};$('review').onclick=()=>{if(skipped.length)start(true);};
-try{words=JSON.parse(localStorage.getItem('lp_words')||'[]');let ls=JSON.parse(localStorage.getItem('lp_langs')||'["English","O‘zbek"]');$('langA').value=ls[0];$('langB').value=ls[1];$('entry').value=words.map(w=>`${w.a} - ${w.b}`).join('\n');renderWords();}catch(e){}
-</script></body></html>
+const $=id=>document.getElementById(id);
+const tg=window.Telegram?.WebApp;
+tg?.ready();tg?.expand();
+const userId=tg?.initDataUnsafe?.user?.id;
+const storageKey="lingoplay_user_"+(userId||"browser");
+const skippedKey=storageKey+"_skipped";
+let words=[],queue=[],current=null,answered=0,correct=[],wrong=[],skipped=[],mode="normal",side=0;
+
+function norm(s){return s.trim().toLocaleLowerCase()}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function getSkipped(){try{return JSON.parse(localStorage.getItem(skippedKey))||[]}catch(e){return []}}
+function parseWords(){
+ const result=[];
+ for(const line of $("entry").value.split("\n")){
+  const match=line.match(/^(.+?)\s*[-—–]\s*(.+)$/);
+  if(!match)continue;
+  const a=match[1].trim(),b=match[2].trim();
+  if(a&&b&&!result.some(w=>norm(w.a)===norm(a)))result.push({a,b});
+ }
+ return result;
+}
+function show(id){["setup","play","result"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function updateSavedInfo(){const n=getSkipped().length;$("savedInfo").textContent=n?"Takrorlash uchun saqlangan so‘zlar: "+n:"Hozircha takrorlash uchun so‘z yo‘q.";$("reviewStart").disabled=!n;$("reviewStart").style.opacity=n?1:.5}
+function start(review=false){
+ if(review){words=getSkipped();if(!words.length){alert("Takrorlash uchun saqlangan so‘z yo‘q.");return}mode="review"}
+ else{words=parseWords();if(words.length<2){alert("Kamida 2 ta so‘z juftligini kiriting.");return}mode="normal"}
+ side=0;queue=shuffle(words);answered=0;correct=[];wrong=[];skipped=[];show("play");next();
+}
+function next(){
+ if(!queue.length){finish();return}
+ current=queue.shift();
+ const total=answered+queue.length+1;
+ $("progress").textContent=(answered+1)+" / "+total;
+ $("bar").style.width=(answered/total*100)+"%";
+ $("direction").textContent=side===0?$("langA").value+" → "+$("langB").value:$("langB").value+" → "+$("langA").value;
+ $("prompt").textContent=side===0?current.a:current.b;
+ $("answer").value="";$("feedback").textContent="";$("answer").focus();
+}
+function check(){
+ if(!current)return;
+ const given=$("answer").value.trim();
+ if(!given){$("feedback").textContent="Javobni kiriting.";return}
+ const expected=side===0?current.b:current.a;
+ const ok=norm(given)===norm(expected);
+ if(ok){correct.push({...current,given});$("feedback").textContent="To‘g‘ri javob! ✓";$("feedback").style.color="var(--green)"}
+ else{wrong.push({...current,given});$("feedback").textContent="To‘g‘ri javob: "+expected;$("feedback").style.color="var(--red)"}
+ answered++;setTimeout(next,900);
+}
+function skip(){if(!current)return;skipped.push({...current});answered++;$("feedback").textContent="So‘z o‘tkazib yuborildi.";setTimeout(next,500)}
+function finish(){
+ if(mode==="review"){
+  const remaining=[...wrong,...skipped].map(w=>({a:w.a,b:w.b}));
+  localStorage.setItem(skippedKey,JSON.stringify(remaining));
+ }else{
+  const merged=[...getSkipped(),...skipped];
+  const unique=merged.filter((w,i,a)=>a.findIndex(x=>norm(x.a)===norm(w.a))===i);
+  localStorage.setItem(skippedKey,JSON.stringify(unique));
+ }
+ show("result");$("correctCount").textContent=correct.length;$("wrongCount").textContent=wrong.length;$("skipCount").textContent=skipped.length;
+ $("summary").textContent="Jami "+answered+" ta so‘z. Natijalarni ko‘rish uchun raqamlarni bosing.";
+ showDetails("all");updateSavedInfo();
+}
+function showDetails(type){
+ let list=type==="correct"?correct:type==="wrong"?wrong:type==="skipped"?skipped:[...correct,...wrong,...skipped];
+ $("detailTitle").textContent=type==="all"?"Barcha natijalar":type==="correct"?"To‘g‘ri javoblar":type==="wrong"?"Xato javoblar":"O‘tkazilgan so‘zlar";
+ const box=$("details");box.innerHTML="";
+ if(!list.length){box.innerHTML='<div class="empty">Bu bo‘limda so‘z yo‘q.</div>';return}
+ list.forEach(w=>{const div=document.createElement("div"),left=document.createElement("span"),right=document.createElement("span");div.className="word";left.textContent=w.a;right.textContent=w.b;div.append(left,right);box.append(div)});
+}
+$("save").onclick=()=>{
+ const list=parseWords();if(list.length<2){alert("Kamida 2 ta so‘z juftligini kiriting.");return}
+ localStorage.setItem(storageKey,JSON.stringify({langA:$("langA").value,langB:$("langB").value}));
+ start(false);
+};
+$("reviewStart").onclick=()=>start(true);
+$("check").onclick=check;$("skip").onclick=skip;
+$("back").onclick=()=>{show("setup");updateSavedInfo()};
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});
+$("again").onclick=()=>{show("setup");updateSavedInfo()};
+$("backSetup").onclick=()=>{show("setup");updateSavedInfo()};
+document.querySelectorAll(".stat").forEach(el=>el.onclick=()=>showDetails(el.dataset.list));
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved){$("langA").value=saved.langA||"English";$("langB").value=saved.langB||"O‘zbek"}}catch(e){}
+updateSavedInfo();
+</script>
+</body>
+</html>
